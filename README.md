@@ -3,7 +3,7 @@
 **Grounded Autonomous Solana Due-Diligence, New-Pool Policy Scout & Trade-Price Guard Agent (Web Agent Console + Stdio MCP Server + CLI)** powered by CoinGecko Onchain API and Solana Mainnet JSON-RPC.
 
 - **Live Web Agent:** https://metopq.github.io/solscout-agent/
-- **Demo Video (<= 3 min):** *Link added after upload*
+- **Demo Video (<= 3 min):** https://youtu.be/hIBcx6zcZxI
 
 ![SolScout Autonomous Due Diligence](screenshots/agent_diligence.png)
 ![SolScout Autonomous New Pool Scout](screenshots/agent_scout.png)
