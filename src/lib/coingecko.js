@@ -33,17 +33,23 @@ function gtUrl(path) {
   return `${DEFAULT_GT}${path}`;
 }
 
-async function fetchRetry(url, retries = 2) {
+const memCache = new Map();
+
+async function fetchRetry(url, retries = 3) {
+  const hit = memCache.get(url);
+  if (hit && Date.now() - hit.ts < 60_000) return hit.data;
   let attempt = 0;
   while (true) {
     const res = await fetch(url);
     if (res.status === 429 && attempt < retries) {
       attempt += 1;
-      await new Promise((r) => setTimeout(r, 900 * attempt));
+      await new Promise((r) => setTimeout(r, 1500 * attempt));
       continue;
     }
     if (!res.ok) throw new Error(`CoinGecko HTTP ${res.status}`);
-    return res.json();
+    const data = await res.json();
+    memCache.set(url, { ts: Date.now(), data });
+    return data;
   }
 }
 
