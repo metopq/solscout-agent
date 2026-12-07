@@ -1,0 +1,24 @@
+{
+  "name": "solscout-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SolScout Agent — Grounded Autonomous Solana Token Due-Diligence, New-Pool Scout & Trade-Price Guard Agent (Web Console + Stdio MCP Server) powered by CoinGecko API",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --outDir docs",
+    "preview": "vite preview --outDir docs",
+    "test": "node --test tests/agentEngine.test.mjs",
+    "agent:scout": "node agent/cli.mjs scout",
+    "agent:mcp": "node agent/mcp-server.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.2",
+    "vite": "^5.4.10"
+  }
+}
